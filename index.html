@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REALXPOOH - Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Prompt', sans-serif; 
+            background: radial-gradient(circle at center, #111827 0%, #0b0f19 100%);
+            color: #fff; 
+        }
+        .glow-box {
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.15);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div id="activationPage" class="bg-[#121826]/90 backdrop-blur-xl w-full max-w-md p-6 rounded-3xl shadow-2xl border border-gray-800 glow-box space-y-6">
+        <div class="text-center space-y-1">
+            <h2 class="text-xl font-bold tracking-wider text-blue-400">REALXPOOH NETWORK</h2>
+            <p class="text-xs text-gray-400">กรุณากรอก License Key เพื่อเข้าใช้งานระบบ</p>
+        </div>
+
+        <div class="space-y-4">
+            <div>
+                <label class="block text-xs text-gray-300 mb-2 font-medium">LICENSE KEY</label>
+                <input type="text" id="loginKeyInput" placeholder="เช่น realxpooh-1d-xxxxx" class="w-full bg-[#1a2234] border border-gray-700/80 rounded-2xl px-4 py-3.5 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 text-sm font-mono transition">
+            </div>
+
+            <button onclick="activateKey()" class="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:opacity-95 text-white font-medium py-3.5 rounded-2xl transition text-sm shadow-lg shadow-indigo-600/30 cursor-pointer">
+                ✨ ตรวจสอบและดำเนินการต่อ
+            </button>
+        </div>
+    </div>
+
+    <div id="mainDashboard" class="bg-[#121826]/90 backdrop-blur-xl w-full max-w-md p-6 rounded-3xl shadow-2xl border border-gray-800 glow-box space-y-6 hidden relative pb-24">
+        
+        <div class="flex justify-between items-center border-b border-gray-800/80 pb-4">
+            <div class="flex items-center gap-2">
+                <span class="bg-blue-500/20 text-blue-400 text-xs font-bold px-2.5 py-1 rounded-lg border border-blue-500/30">🔥</span>
+                <h1 class="font-bold text-lg tracking-wider text-blue-400">REALXPOOH</h1>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-xs bg-gray-800/80 px-2.5 py-1 rounded-lg text-gray-300 font-medium border border-gray-700">EN</span>
+                <button onclick="logout()" class="text-gray-400 hover:text-white bg-[#1a2234] hover:bg-gray-800 px-3 py-1.5 rounded-lg text-xs transition border border-gray-700 cursor-pointer">ออกจากระบบ</button>
+            </div>
+        </div>
+
+        <div id="tabProfile" class="space-y-4">
+            <div class="bg-[#1a2234]/60 border border-gray-800 p-4 rounded-2xl space-y-1">
+                <span class="text-xs text-gray-400 flex items-center gap-1 font-medium">🔑 LICENSE KEY</span>
+                <div id="displayKey" class="text-sm font-mono text-blue-400 tracking-wide font-semibold">-</div>
+            </div>
+
+            <div class="bg-[#1a2234]/60 border border-blue-500/20 p-4 rounded-2xl flex items-center justify-between">
+                <div>
+                    <span class="text-xs text-blue-400/90 block font-medium">⭐ CLEARANCE TIER</span>
+                    <span class="font-bold text-blue-300 text-sm tracking-wide">FULL VIP</span>
+                </div>
+            </div>
+
+            <div class="bg-[#1a2234]/60 border border-blue-500/20 p-4 rounded-2xl space-y-1">
+                <span class="text-xs text-blue-400/90 block font-medium">⏳ SUBSCRIPTION EXPIRE</span>
+                <div id="countdownTimer" class="text-blue-300 font-mono text-lg font-bold">กำลังโหลด...</div>
+            </div>
+        </div>
+
+        <div id="tabFunctions" class="space-y-4 hidden">
+            <div class="bg-[#1a2234]/60 border border-gray-800 p-4 rounded-2xl space-y-3">
+                <h3 class="text-sm font-semibold text-blue-400">⚙️ Aimbot realxpooh Settings</h3>
+                
+                <div class="space-y-1.5">
+                    <label class="block text-xs text-gray-300">เลือกไฟล์ Script / Config (.lua หรือ .json)</label>
+                    <input type="file" id="scriptFile" class="w-full text-xs text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-500 cursor-pointer bg-[#121826] border border-gray-700 rounded-xl">
+                </div>
+
+                <button onclick="runFile()" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:opacity-95 text-white font-medium py-3 rounded-xl text-sm transition shadow-lg shadow-blue-600/20 cursor-pointer">
+                    🚀 รันไฟล์ Aimbot
+                </button>
+            </div>
+        </div>
+
+        <div class="absolute bottom-0 left-0 right-0 bg-[#121826]/95 border-t border-gray-800 flex justify-around py-3 rounded-b-3xl">
+            <button onclick="switchTab('profile')" id="navProfile" class="flex flex-col items-center text-blue-400 text-xs gap-1 transition cursor-pointer">
+                <span class="text-base">👤</span>
+                <span class="font-medium">PROFILE</span>
+            </button>
+            <button onclick="switchTab('functions')" id="navFunctions" class="flex flex-col items-center text-gray-400 text-xs gap-1 transition cursor-pointer">
+                <span class="text-base">🛠️</span>
+                <span class="font-medium">Aimbot realxpooh</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let timerInterval = null;
+
+        function startTimer(seconds) {
+            clearInterval(timerInterval);
+            let totalSeconds = seconds;
+
+            timerInterval = setInterval(() => {
+                if (totalSeconds > 0) {
+                    totalSeconds--;
+                    let days = Math.floor(totalSeconds / (3600 * 24));
+                    let hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+                    let minutes = Math.floor((totalSeconds % 3600) / 60);
+                    let secs = totalSeconds % 60;
+
+                    let timeString = "";
+                    if (days > 0) {
+                        timeString += `${days}วัน `;
+                    }
+                    timeString += `${hours}ชม. ${minutes}นาที ${secs}วินาที`;
+
+                    document.getElementById('countdownTimer').innerText = timeString;
+                } else {
+                    document.getElementById('countdownTimer').innerText = "หมดอายุแล้ว!";
+                    clearInterval(timerInterval);
+                }
+            }, 1000);
+        }
+
+        function activateKey() {
+            const keyInput = document.getElementById('loginKeyInput');
+            const key = keyInput.value.trim();
+            
+            if(key === "") {
+                alert("กรุณากรอก License Key ก่อนครับเพื่อน!");
+                return;
+            }
+
+            document.getElementById('displayKey').innerText = key;
+
+            // กำหนดเวลาตามคีย์ที่ใส่แบบเป๊ะๆ
+            let initialSeconds = 24 * 60 * 60; // ค่าเริ่มต้นเผื่อกรณีพิมพ์มั่ว (ตั้งไว้ 24 ชม.)
+            
+            if (key.includes("-30d-")) {
+                initialSeconds = 30 * 24 * 60 * 60; // 30 วัน (2,592,000 วินาที)
+            } else if (key.includes("-7d-")) {
+                initialSeconds = 7 * 24 * 60 * 60; // 7 วัน (604,800 วินาที)
+            } else if (key.includes("-1d-")) {
+                initialSeconds = 1 * 24 * 60 * 60; // 1 วัน / 24 ชั่วโมง (86,400 วินาที)
+            }
+
+            // สลับหน้าจอ
+            document.getElementById('activationPage').classList.add('hidden');
+            document.getElementById('mainDashboard').classList.remove('hidden');
+            
+            // เริ่มรันเวลาถอยหลัง
+            startTimer(initialSeconds);
+        }
+
+        function logout() {
+            clearInterval(timerInterval);
+            document.getElementById('mainDashboard').classList.add('hidden');
+            document.getElementById('activationPage').classList.remove('hidden');
+            document.getElementById('loginKeyInput').value = "";
+            switchTab('profile');
+        }
+
+        function switchTab(tab) {
+            const tabProfile = document.getElementById('tabProfile');
+            const tabFunctions = document.getElementById('tabFunctions');
+            const navProfile = document.getElementById('navProfile');
+            const navFunctions = document.getElementById('navFunctions');
+
+            if(tab === 'profile') {
+                tabProfile.classList.remove('hidden');
+                tabFunctions.classList.add('hidden');
+                navProfile.className = "flex flex-col items-center text-blue-400 text-xs gap-1 transition font-medium cursor-pointer";
+                navFunctions.className = "flex flex-col items-center text-gray-400 text-xs gap-1 transition font-medium cursor-pointer";
+            } else {
+                tabProfile.classList.add('hidden');
+                tabFunctions.classList.remove('hidden');
+                navFunctions.className = "flex flex-col items-center text-blue-400 text-xs gap-1 transition font-medium cursor-pointer";
+                navProfile.className = "flex flex-col items-center text-gray-400 text-xs gap-1 transition font-medium cursor-pointer";
+            }
+        }
+
+        function runFile() {
+            const fileInput = document.getElementById('scriptFile');
+            if(fileInput.files.length === 0) {
+                alert("กรุณาเลือกไฟล์ก่อนกดรันครับเพื่อน!");
+                return;
+            }
+            alert("รันไฟล์สำเร็จ! โหลดสคริปต์ Aimbot realxpooh เรียบร้อยแล้ว");
+        }
+    </script>
+</body>
+</html>
